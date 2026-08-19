@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>For Donama ❤️</title>
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html,
+        body {
+
+            width: 100%;
+            height: 100%;
+
+            overflow: hidden;
+
+            background: #000;
+
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* =========================================
+           VIDEO BACKGROUND
+        ========================================= */
+
+        #video {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100vw;
+            height: 100vh;
+
+            object-fit: cover;
+
+            z-index: 1;
+
+            display: none;
+        }
+
+
+        /* =========================================
+           DARK OVERLAY
+        ========================================= */
+
+        #overlay {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.25);
+
+            z-index: 2;
+        }
+
+
+        /* =========================================
+           START SCREEN
+        ========================================= */
+
+        #startScreen {
+
+            position: fixed;
+
+            top: 0;
+            left: 0;
+
+            width: 100%;
+            height: 100%;
+
+            display: flex;
+
+            justify-content: center;
+            align-items: center;
+
+            z-index: 10;
+        }
+
+
+        /* =========================================
+           START BUTTON
+        ========================================= */
+
+        #startButton {
+
+            border: none;
+
+            padding: 18px 30px;
+
+            border-radius: 50px;
+
+            background: linear-gradient(
+                135deg,
+                #ff1493,
+                #ff69b4
+            );
+
+            color: white;
+
+            font-size: 18px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            box-shadow:
+                0 0 15px #ff1493,
+                0 0 30px #ff1493,
+                0 0 50px rgba(255, 20, 147, 0.5);
+
+            animation: buttonGlow 1.5s infinite alternate;
+
+            -webkit-tap-highlight-color: transparent;
+        }
+
+
+        @keyframes buttonGlow {
+
+            from {
+
+                transform: scale(1);
+
+                box-shadow:
+                    0 0 15px #ff1493,
+                    0 0 30px #ff1493;
+            }
+
+            to {
+
+                transform: scale(1.08);
+
+                box-shadow:
+                    0 0 25px #ff1493,
+                    0 0 50px #ff1493,
+                    0 0 80px rgba(255, 20, 147, 0.5);
+            }
+        }
+
+
+        /* =========================================
+           HEART CONTAINER
+        ========================================= */
+
+        #heartContainer {
+
+            position: fixed;
+
+            top: 50%;
+            left: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            width: 100%;
+            height: 100%;
+
+            z-index: 5;
+
+            pointer-events: none;
+        }
+
+
+        /* =========================================
+           HEART WORDS
+        ========================================= */
+
+        .heartText {
+
+            position: absolute;
+
+            transform:
+                translate(-50%, -50%);
+
+            color: #ff1493;
+
+            font-weight: bold;
+
+            font-size: 10px;
+
+            white-space: nowrap;
+
+            text-shadow:
+                0 0 5px #ff007f,
+                0 0 10px #ff1493,
+                0 0 20px #ff69b4;
+
+            opacity: 0;
+
+            animation: appear 0.5s forwards;
+        }
+
+
+        @keyframes appear {
+
+            from {
+
+                opacity: 0;
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(0.5);
+            }
+
+            to {
+
+                opacity: 1;
+
+                transform:
+                    translate(-50%, -50%)
+                    scale(1);
+            }
+        }
+
+
+        /* =========================================
+           FINAL MESSAGE
+        ========================================= */
+
+        #finalMessage {
+
+            position: fixed;
+
+            top: 50%;
+            left: 50%;
+
+            transform:
+                translate(-50%, -50%);
+
+            color: white;
+
+            font-family: Georgia, serif;
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            text-align: center;
+
+            white-space: nowrap;
+
+            text-shadow:
+                0 0 10px white,
+                0 0 20px #ff1493,
+                0 0 40px #ff1493;
+
+            opacity: 0;
+
+            z-index: 20;
+
+            transition:
+                opacity 1.5s ease;
+        }
+
+
+        /* =========================================
+           MOBILE
+        ========================================= */
+
+        @media (max-width: 600px) {
+
+            #startButton {
+
+                font-size: 16px;
+
+                padding:
+                    16px 25px;
+            }
+
+
+            .heartText {
+
+                font-size: 7px;
+            }
+
+
+            #finalMessage {
+
+                font-size: 22px;
+
+                white-space: normal;
+
+                width: 90%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =========================================
+         VIDEO
+    ========================================== -->
+
+    <video
+        id="video"
+        playsinline
+        loop
+        preload="auto"
+    >
+
+        <source
+            src="background.mp4"
+            type="video/mp4"
+        >
+
+    </video>
+
+
+    <!-- =========================================
+         DARK OVERLAY
+    ========================================== -->
+
+    <div id="overlay"></div>
+
+
+    <!-- =========================================
+         START SCREEN
+    ========================================== -->
+
+    <div id="startScreen">
+
+        <button id="startButton">
+
+            CLICK TO START ❤️
+
+        </button>
+
+    </div>
+
+
+    <!-- =========================================
+         HEART
+    ========================================== -->
+
+    <div id="heartContainer"></div>
+
+
+    <!-- =========================================
+         FINAL MESSAGE
+    ========================================== -->
+
+    <div id="finalMessage">
+
+        Forever & Always ❤️
+
+    </div>
+
+
+    <!-- =========================================
+         MUSIC
+    ========================================== -->
+
+    <audio
+        id="music"
+        loop
+        preload="auto"
+    >
+
+        <source
+            src="love_music.mp3"
+            type="audio/mpeg"
+        >
+
+    </audio>
+
+
+    <script>
+
+        // =========================================
+        // ELEMENTS
+        // =========================================
+
+        const video =
+            document.getElementById("video");
+
+        const music =
+            document.getElementById("music");
+
+        const startScreen =
+            document.getElementById("startScreen");
+
+        const startButton =
+            document.getElementById("startButton");
+
+        const heartContainer =
+            document.getElementById("heartContainer");
+
+        const finalMessage =
+            document.getElementById("finalMessage");
+
+
+        // =========================================
+        // START
+        // =========================================
+
+        startButton.addEventListener(
+            "click",
+            function () {
+
+                // Show video
+                video.style.display = "block";
+
+
+                // Start video
+                video.play().catch(
+                    function (error) {
+
+                        console.log(
+                            "Video error:",
+                            error
+                        );
+
+                    }
+                );
+
+
+                // Start music
+                music.play().catch(
+                    function (error) {
+
+                        console.log(
+                            "Music error:",
+                            error
+                        );
+
+                    }
+                );
+
+
+                // Remove start button
+                startScreen.style.display =
+                    "none";
+
+
+                // Start heart
+                createHeart();
+
+
+            }
+        );
+
+
+        // =========================================
+        // CREATE HEART
+        // =========================================
+
+        function createHeart() {
+
+            const total = 120;
+
+            const scales = [
+                0.65,
+                0.78,
+                0.90
+            ];
+
+
+            scales.forEach(
+                function (scale, layerIndex) {
+
+                    for (
+                        let i = 0;
+                        i < total;
+                        i++
+                    ) {
+
+                        const angle =
+                            i *
+                            (Math.PI * 2) /
+                            total;
+
+
+                        // =================================
+                        // HEART FORMULA
+                        // =================================
+
+                        const x =
+                            16 *
+                            Math.pow(
+                                Math.sin(angle),
+                                3
+                            );
+
+
+                        const y =
+                            13 *
+                            Math.cos(angle)
+                            -
+                            5 *
+                            Math.cos(
+                                2 * angle
+                            )
+                            -
+                            2 *
+                            Math.cos(
+                                3 * angle
+                            )
+                            -
+                            Math.cos(
+                                4 * angle
+                            );
+
+
+                        const text =
+                            document.createElement(
+                                "div"
+                            );
+
+
+                        text.className =
+                            "heartText";
+
+
+                        text.innerText =
+                            "I Love You Babann";
+
+
+                        // =================================
+                        // SIZE
+                        // =================================
+
+                        const size =
+                            Math.min(
+                                window.innerWidth,
+                                window.innerHeight
+                            );
+
+
+                        const heartX =
+                            x *
+                            size /
+                            55 *
+                            scale;
+
+
+                        const heartY =
+                            -y *
+                            size /
+                            55 *
+                            scale;
+
+
+                        // =================================
+                        // POSITION
+                        // =================================
+
+                        text.style.left =
+                            "calc(50% + " +
+                            heartX +
+                            "px)";
+
+
+                        text.style.top =
+                            "calc(50% + " +
+                            heartY +
+                            "px)";
+
+
+                        // =================================
+                        // DELAY
+                        // =================================
+
+                        text.style.animationDelay =
+                            (
+                                i *
+                                0.025 +
+                                layerIndex *
+                                0.8
+                            ) +
+                            "s";
+
+
+                        // =================================
+                        // COLOR
+                        // =================================
+
+                        if (
+                            layerIndex === 0
+                        ) {
+
+                            text.style.color =
+                                "#ff007f";
+
+                        }
+
+                        else if (
+                            layerIndex === 1
+                        ) {
+
+                            text.style.color =
+                                "#ff69b4";
+
+                        }
+
+                        else {
+
+                            text.style.color =
+                                "#ffffff";
+
+                        }
+
+
+                        heartContainer.appendChild(
+                            text
+                        );
+
+                    }
+
+                }
+            );
+
+
+            // =========================================
+            // FINAL MESSAGE
+            // =========================================
+
+            setTimeout(
+                function () {
+
+                    finalMessage.style.opacity =
+                        "1";
+
+                },
+
+                7000
+
+            );
+
+        }
+
+    </script>
+
+</body>
+
+</html>
